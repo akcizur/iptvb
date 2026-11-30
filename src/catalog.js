@@ -37,7 +37,9 @@ function extrasFromRequest(req, slug) {
 
 export async function getCatalog(req, slug) {
   const [type, catalogId, ...extraParts] = slug;
-  if (type !== 'tv') return { metas: [] };
+  // Nuvio separates the Live TV catalog namespace (channel) from the item
+  // type used for metadata/playback (tv). Stremio's Native EPG remains on tv.
+  if (type !== 'tv' && type !== 'channel') return { metas: [] };
 
   const extras = extrasFromRequest(req, extraParts);
   const state = await getPlaylistState();
