@@ -42,6 +42,15 @@ test('combined catalog and dated guide return both regions', async () => {
     assert.equal(czech.videos[0].title, 'Studio ČT');
     assert.equal(slovak.videos[0].title, 'Správy RTVS');
     assert.equal(czech.behaviorHints.hasScheduledVideos, true);
+
+    // Nuvio combines extras in one URL path segment (date=...&skip=...).
+    const combinedExtras = await getCatalog(
+      { query: {} },
+      ['tv', 'channels', 'date=2026-11-30&skip=1']
+    );
+    assert.equal(combinedExtras.metasDetailed.length, 1);
+    assert.equal(combinedExtras.metasDetailed[0].name, 'Jednotka');
+    assert.equal(combinedExtras.metasDetailed[0].videos[0].title, 'Správy RTVS');
   } finally {
     globalThis.fetch = originalFetch;
     clearCaches();
