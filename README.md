@@ -20,15 +20,16 @@ A small, stateless Stremio Live TV addon for Czech and Slovak M3U playlists, wit
 
 Source URLs are defined in [`src/sources.js`](src/sources.js). The addon does not host or redistribute playlist/EPG files; it reads them from their configured upstream locations. Only use sources you are authorised to access.
 
-## Deploy to Vercel
+## Live deployment
 
-1. Import `akcizur/iptvb` in Vercel and select the `main` branch.
-2. Use the **Hobby** plan; no database or environment variables are required.
-3. Vercel detects the Node.js API functions and deploys the static landing page.
-4. After deployment, open `https://YOUR-PROJECT.vercel.app/manifest.json` to inspect the manifest.
-5. Open `/health` to check playlist reachability and channel counts.
+- Landing page: https://iptvb-gamma.vercel.app/
+- Stremio manifest: https://iptvb-gamma.vercel.app/manifest.json
+- Health check: https://iptvb-gamma.vercel.app/health
+- Vercel project: https://vercel.com/ruzickajakub95-3555s-projects/iptvb
 
-Every push to `main` triggers a new deployment once the Git repository is linked.
+The GitHub repository is linked to Vercel on the `main` production branch. Every push to `main` triggers a deployment. The project uses the Hobby plan and does not require a database or environment variables.
+
+The deployment itself is `READY`. Playlist and XMLTV source reachability still needs to be confirmed through the live `/health` endpoint.
 
 ## Add to Nuvio
 
