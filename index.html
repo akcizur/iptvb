@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0b">
+  <meta name="description" content="IPTVB — Czech and Slovak Live TV for Stremio and Nuvio, with XMLTV guide data.">
+  <title>IPTVB — CZ + SK Live TV</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090a0b;--panel:#111315;--line:#292c30;--muted:#92979e;--text:#f2f4f5;--soft:#c7cbd0;--max:1080px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 50% -18%,#25292d 0,transparent 45%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+    a{color:inherit}
+    .shell{width:min(calc(100% - 44px),var(--max));margin:auto}
+    header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;gap:12px;align-items:center;font-size:13px;font-weight:750;letter-spacing:.16em}
+    .mark{width:28px;height:28px;border:1px solid #62676d;border-radius:50%;display:grid;place-items:center;font-size:11px;letter-spacing:0}
+    nav{display:flex;gap:22px;color:var(--muted);font-size:13px}
+    nav a{text-decoration:none}nav a:hover{color:var(--text)}
+    main{padding:96px 0 64px}
+    .eyebrow{color:var(--muted);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+    h1{font-size:clamp(54px,9vw,104px);line-height:.96;letter-spacing:-.075em;font-weight:620;max-width:850px;margin:26px 0 24px}
+    .lead{max-width:610px;color:var(--soft);font-size:18px;line-height:1.65}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin:34px 0 54px}
+    .pill{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:0 23px;border:1px solid #666d74;border-radius:999px;text-decoration:none;font-size:13px;font-weight:650;transition:background .2s,border-color .2s}
+    .pill.primary{background:#f1f3f4;color:#101214;border-color:#f1f3f4}.pill:hover{background:#d9dde0;color:#090a0b;border-color:#d9dde0}
+    .pill.secondary:hover{background:#1b1e21;color:var(--text)}
+    .status{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:76px}
+    .tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:#c5c9cd;font-size:11px}
+    .dot{width:6px;height:6px;border-radius:50%;background:#a9afb5}
+    section{padding:34px 0;border-top:1px solid var(--line)}
+    h2{font-size:25px;letter-spacing:-.04em;font-weight:580;margin:0 0 18px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+    .region{padding:20px 0;border-top:1px solid #202327}
+    .region h3{margin:0 0 12px;font-size:15px;font-weight:650}
+    .source{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere;margin:7px 0}
+    .source strong{display:inline-block;color:var(--soft);min-width:50px;font-weight:550}
+    ol{padding-left:20px;color:var(--soft);max-width:720px}li{padding:5px 0}
+    .note{font-size:12px;color:var(--muted);max-width:730px}
+    footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:680px){.shell{width:min(calc(100% - 32px),var(--max))}header{height:68px}nav{gap:12px;font-size:11px}main{padding-top:68px}.lead{font-size:16px}.grid{grid-template-columns:1fr;gap:0}.status{margin-bottom:52px}footer{display:block}footer span{display:block;margin:6px 0}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a class="brand" href="/" aria-label="IPTVB home"><span class="mark">B</span><span>IPTVB</span></a>
+      <nav><a href="#install">Install</a><a href="#sources">Sources</a><a href="/health">Health</a></nav>
+    </header>
+    <main>
+      <div class="eyebrow">Live television · Stremio addon</div>
+      <h1>One guide.<br>Two regions.</h1>
+      <p class="lead">Czech and Slovak live channels in one Stremio-compatible catalog, with XMLTV programme data and direct stream resolution.</p>
+      <div class="actions">
+        <a class="pill primary" href="/manifest.json">Open addon manifest</a>
+        <a class="pill secondary" href="#install">How to install</a>
+      </div>
+      <div class="status">
+        <span class="tag"><span class="dot"></span>CZ · M3U + XMLTV</span>
+        <span class="tag"><span class="dot"></span>SK · M3U + XMLTV</span>
+        <span class="tag"><span class="dot"></span>No database</span>
+      </div>
+      <section id="install">
+        <div class="eyebrow">01 / Setup</div>
+        <h2>Install in Nuvio</h2>
+        <ol>
+          <li>Open <strong>Settings → Addons → Add Addon</strong>.</li>
+          <li>Paste this deployment's HTTPS URL ending in <code>/manifest.json</code>.</li>
+          <li>Install the addon, then open <strong>Discover → TV Channels</strong>.</li>
+          <li>Choose <strong>IPTVB · CZ + SK · Live TV</strong>, or open the separate Czech and Slovak catalogs.</li>
+        </ol>
+        <p class="note">Nuvio must support the Stremio TV catalog type. EPG rendering depends on the client's support for Stremio Native EPG. In Stremio, add the same HTTPS manifest URL through the Addons screen.</p>
+      </section>
+      <section id="sources">
+        <div class="eyebrow">02 / Upstream sources</div>
+        <h2>Configured playlists</h2>
+        <div class="grid">
+          <div class="region">
+            <h3>Czechia · CZ</h3>
+            <span class="source"><strong>M3U</strong> <a href="https://repo.streamlet.info/playlists/cz.m3u">cz.m3u</a></span>
+            <span class="source"><strong>EPG</strong> <a href="https://www.open-epg.com/app/download.php?file=czech.xml">czech.xml</a></span>
+          </div>
+          <div class="region">
+            <h3>Slovakia · SK</h3>
+            <span class="source"><strong>M3U</strong> <a href="https://repo.streamlet.info/playlists/sk.m3u">sk.m3u</a></span>
+            <span class="source"><strong>EPG</strong> <a href="https://www.open-epg.com/app/download.php?file=slovakia.xml">slovakia.xml</a></span>
+          </div>
+        </div>
+        <p class="note">IPTVB reads the configured source URLs; it does not host the playlists, EPG files, or video streams. Only use streams and services you are authorised to access.</p>
+      </section>
+      <section>
+        <div class="eyebrow">03 / Overview</div>
+        <h2>Built to stay simple.</h2>
+        <p class="lead">A stateless addon with in-memory caching. No account, database, upload flow, or private playlist storage.</p>
+      </section>
+      <section>
+        <div class="eyebrow">04 / Česká verze</div>
+        <h2>Živá TV pro Nuvio a Stremio.</h2>
+        <p class="lead">České a slovenské kanály v jednom katalogu. Programový průvodce se načítá z XMLTV, přehrávání používá přímé stream URL z M3U.</p>
+        <ol>
+          <li>V Nuvio otevři <strong>Settings → Addons → Add Addon</strong>.</li>
+          <li>Vlož HTTPS adresu tohoto webu zakončenou <code>/manifest.json</code>.</li>
+          <li>Addon nainstaluj a otevři <strong>Discover → TV Channels</strong>.</li>
+        </ol>
+        <p class="note">Dostupnost kanálů a EPG závisí na funkčnosti zdrojových playlistů a XMLTV serverů. Stav ověříš na <a href="/health">/health</a>.</p>
+      </section>
+    </main>
+    <footer><span>IPTVB · CZ + SK</span><span>Stremio Addon Protocol · Native EPG · No database</span><span><a href="https://github.com/akcizur/iptvb">GitHub repository</a></span></footer>
+  </div>
+</body>
+</html>
