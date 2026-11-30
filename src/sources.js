@@ -24,7 +24,7 @@ export const SOURCES = Object.freeze([
 
 export const ADDON = Object.freeze({
   id: 'com.akcizur.iptvb',
-  version: '1.0.0',
+  version: '1.1.0',
   name: 'IPTVB · CZ + SK',
   description: 'Live TV channels for Czechia and Slovakia with XMLTV programme guide.',
 });
