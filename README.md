@@ -4,9 +4,11 @@ A small, stateless Stremio Live TV addon for Czech and Slovak M3U playlists, wit
 
 ## What it provides
 
-- One combined **CZ + SK** TV catalog, plus separate Czech and Slovak catalogs.
+- Nuvio-specific `channel` catalogs, plus Stremio `tv` catalogs for Native EPG clients.
+- One combined **CZ + SK** catalog and separate Czech and Slovak catalogs.
 - Direct HTTP(S) stream resolution from the source M3U entries.
 - XMLTV programme data through Stremio's Native EPG contract (`date` catalog extra and `videos` with `startTime` / `endTime`).
+- Channel items use Nuvio's expected `tv` item type for metadata and playback, while their catalog type is `channel`.
 - No database, user accounts, playlist uploads, or stored credentials.
 - In-memory caching with request coalescing and CDN cache headers.
 - A small bilingual landing page and a health endpoint.
@@ -29,16 +31,18 @@ Source URLs are defined in [`src/sources.js`](src/sources.js). The addon does no
 
 The GitHub repository is linked to Vercel on the `main` production branch. Every push to `main` triggers a deployment. The project uses the Hobby plan and does not require a database or environment variables.
 
-The deployment itself is `READY`. Playlist and XMLTV source reachability still needs to be confirmed through the live `/health` endpoint.
+The production deployment is live. The latest verified health response reported 211 channels (95 CZ, 116 SK), with XMLTV programme records available from both providers. EPG matching is not complete for every channel; see the notes below.
 
 ## Add to Nuvio
 
 1. Open **Settings → Addons → Add Addon**.
 2. Paste the HTTPS address ending in `/manifest.json`.
 3. Install the addon.
-4. Open **Discover → TV Channels** and select **IPTVB · CZ + SK · Live TV**. The Czech and Slovak catalogs are also listed separately.
+4. Open **Discover → TV Channels** and select **TV Channels · CZ + SK**. The Czech and Slovak catalogs are also listed separately.
 
-The client must support the Stremio `tv` catalog type. Native EPG rendering depends on the client's implementation of Stremio's Native EPG contract.
+The manifest exposes `channel` catalogs for Nuvio. Each channel item declares type `tv`, so Nuvio can resolve the corresponding metadata and stream endpoints as expected by its Live TV routing.
+
+**EPG compatibility:** XMLTV data is parsed and exposed via Stremio Native EPG catalogs for clients that implement that protocol. The current Nuvio Smart TV source maps simple catalog responses from `metas` and does not consume Stremio's `metasDetailed` / `epgProvider` EPG contract. Therefore, installing this addon in Nuvio provides the channel list and playback URLs, but does not guarantee a native programme-guide grid in Nuvio.
 
 ## Local development
 
@@ -58,9 +62,12 @@ Then use `http://localhost:3000/manifest.json` in a compatible Stremio client on
 |---|---|
 | `/` | Bilingual setup page |
 | `/manifest.json` | Stremio addon manifest |
-| `/catalog/tv/channels.json` | Combined CZ + SK channel catalog |
-| `/catalog/tv/cz.json` | Czech channel catalog |
-| `/catalog/tv/sk.json` | Slovak channel catalog |
+| `/catalog/channel/channels.json` | Nuvio combined CZ + SK Live TV catalog |
+| `/catalog/channel/cz.json` | Nuvio Czech Live TV catalog |
+| `/catalog/channel/sk.json` | Nuvio Slovak Live TV catalog |
+| `/catalog/tv/channels.json` | Stremio combined CZ + SK catalog / Native EPG |
+| `/catalog/tv/cz.json` | Stremio Czech catalog / Native EPG |
+| `/catalog/tv/sk.json` | Stremio Slovak catalog / Native EPG |
 | `/catalog/tv/channels/date=YYYY-MM-DD.json` | Daily channel guide with programme entries |
 | `/meta/tv/{channelId}.json` | Channel metadata and current-day programme list |
 | `/stream/tv/{channelId}.json` | Direct stream URL for a channel |
@@ -68,7 +75,7 @@ Then use `http://localhost:3000/manifest.json` in a compatible Stremio client on
 
 ## Notes and limits
 
-- Playlist and EPG upstreams must be reachable by Vercel. This environment could not directly verify the four provider URLs, so check `/health` after the first deployment.
+- Playlist and EPG upstreams must be reachable by Vercel. The live health check confirmed both playlist providers and XMLTV parsing at the time of verification; upstream availability can change.
 - EPG matching uses `tvg-id` first and XMLTV channel display names as a fallback. If a provider uses unrelated IDs and names, that channel may appear without programme details.
 - Only HTTP and HTTPS stream URLs are returned. Unsupported stream protocols are ignored.
 - The first request after a cold start downloads and parses source data. Subsequent requests are cached in the warm function instance and by the CDN.
