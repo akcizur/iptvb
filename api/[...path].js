@@ -14,7 +14,15 @@ function getPath(req) {
   const value = req.query?.path;
   if (Array.isArray(value)) return value.map((part) => decodeURIComponent(String(part)));
   if (typeof value === 'string') return value.split('/').filter(Boolean).map((part) => decodeURIComponent(part));
-  return [];
+
+  // Vercel rewrites do not always expose catch-all segments in req.query.
+  // Read the rewritten pathname as a fallback so /manifest.json and /health
+  // work both through rewrites and direct /api/* requests.
+  const pathname = new URL(req.url || '/', 'https://iptvb.invalid').pathname;
+  const normalized = pathname.replace(/^\/api\/?/, '');
+  return normalized.split('/').filter(Boolean).map((part) => {
+    try { return decodeURIComponent(part); } catch { return part; }
+  });
 }
 
 export default async function handler(req, res) {
