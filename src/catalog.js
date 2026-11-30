@@ -17,9 +17,17 @@ export function baseMeta(channel) {
 
 function extrasFromRequest(req, slug) {
   const result = {};
+  // Nuvio sends multiple catalog extras in a single path segment:
+  // /catalog/tv/channels/skip=100&date=YYYY-MM-DD.json
   for (const part of slug) {
-    const index = part.indexOf('=');
-    if (index > 0) result[part.slice(0, index)] = part.slice(index + 1);
+    for (const item of part.split('&')) {
+      const index = item.indexOf('=');
+      if (index > 0) {
+        const key = item.slice(0, index);
+        const value = item.slice(index + 1);
+        result[key] = value;
+      }
+    }
   }
   for (const key of ['date', 'skip', 'search']) {
     if (typeof req.query?.[key] === 'string') result[key] = req.query[key];
