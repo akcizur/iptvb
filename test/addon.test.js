@@ -21,9 +21,22 @@ function mockFetch(url) {
 
 test('manifest declares the three TV catalogs and Native EPG', () => {
   assert.deepEqual(manifest.types, ['tv']);
-  assert.deepEqual(manifest.catalogs.map((catalog) => catalog.id), ['channels', 'cz', 'sk']);
+  assert.deepEqual(
+    manifest.catalogs.filter((catalog) => catalog.type === 'channel').map((catalog) => catalog.id),
+    ['channels', 'cz', 'sk']
+  );
+  assert.deepEqual(
+    manifest.catalogs.filter((catalog) => catalog.type === 'tv').map((catalog) => catalog.id),
+    ['channels', 'cz', 'sk']
+  );
+  assert.ok(manifest.resources.some((resource) =>
+    resource.name === 'catalog' && resource.types.includes('channel') && resource.types.includes('tv')
+  ));
   assert.equal(manifest.behaviorHints.epgProvider, true);
-  assert.ok(manifest.catalogs.every((catalog) => catalog.extra.some((extra) => extra.name === 'date')));
+  assert.ok(manifest.catalogs.filter((catalog) => catalog.type === 'tv')
+    .every((catalog) => catalog.extra.some((extra) => extra.name === 'date')));
+  assert.ok(manifest.catalogs.filter((catalog) => catalog.type === 'channel')
+    .every((catalog) => catalog.showInHome === true));
 });
 
 test('combined catalog and dated guide return both regions', async () => {
@@ -32,6 +45,9 @@ test('combined catalog and dated guide return both regions', async () => {
   clearCaches();
   try {
     const result = await getCatalog({ query: {} }, ['tv', 'channels']);
+    const nuvioResult = await getCatalog({ query: {} }, ['channel', 'channels']);
+    assert.deepEqual(nuvioResult.metas, result.metas);
+    assert.ok(nuvioResult.metas.every((meta) => meta.type === 'tv'));
     assert.equal(result.metas.length, 2);
     assert.deepEqual(new Set(result.metas.map((meta) => meta.id.split(':')[1])), new Set(['cz', 'sk']));
 
