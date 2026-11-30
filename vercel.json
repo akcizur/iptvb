@@ -1,10 +1,25 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/manifest.json", "destination": "/api/manifest.json" },
-    { "source": "/catalog/(.*)", "destination": "/api/catalog/$1" },
-    { "source": "/meta/(.*)", "destination": "/api/meta/$1" },
-    { "source": "/stream/(.*)", "destination": "/api/stream/$1" },
-    { "source": "/health", "destination": "/api/health" }
+    {
+      "source": "/manifest.json",
+      "destination": "/api/handler?path=manifest.json"
+    },
+    {
+      "source": "/catalog/:path*",
+      "destination": "/api/handler?path=catalog/:path*"
+    },
+    {
+      "source": "/meta/:path*",
+      "destination": "/api/handler?path=meta/:path*"
+    },
+    {
+      "source": "/stream/:path*",
+      "destination": "/api/handler?path=stream/:path*"
+    },
+    {
+      "source": "/health",
+      "destination": "/api/handler?path=health"
+    }
   ]
 }
